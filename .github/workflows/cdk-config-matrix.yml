@@ -17,7 +17,7 @@ permissions:
 env:
   PYTHON_VERSION: "3.14"
   NODE_VERSION: "24"
-  PIP_VERSION: "26.2.2"
+  PIP_VERSION: "26.3"
 
 jobs:
   config-matrix-test:

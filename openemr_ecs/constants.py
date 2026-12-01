@@ -40,7 +40,7 @@ class StackConstants:
 
     # Container Image Version
     OPENEMR_VERSION = "8.5.0"
-    OPENEMR_ARM64_DIGEST = "sha256:d25ca204e79d4db3f6c7d14af162300ef049432f632d11db3b54a31de131444b"
+    OPENEMR_ARM64_DIGEST = "sha256:bec74daf24867cf0accb48e2a7243283256396dd856214e0b9cac482484945b2"
     # Require an ARM64 Docker tag that matches an official, non-prerelease
     # OpenEMR GitHub release and verify this immutable platform digest. The
     # version audit enforces both constraints.

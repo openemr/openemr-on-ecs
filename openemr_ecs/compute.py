@@ -451,7 +451,18 @@ class ComputeComponents:
             '  log "Removing stale /tmp/php-file-cache from prior attempt"',
             '  rm -rf "/tmp/php-file-cache" 2>/dev/null || true',
             "fi",
-            # Ensure the RDS CA bundle is in the system trust store (helps CLI + PHP DB connections)
+            # Ensure the RDS CA bundle is in the system trust store and MariaDB 11.4+ client config
+            # (MariaDB 11.4+ enables --ssl-verify-server-cert by default for non-loopback hosts,
+            # and openemr.sh overwrites /etc/ssl from /swarm-pieces/ssl during manage_certificates).
+            "mkdir -p /etc/my.cnf.d /usr/local/share/ca-certificates || true",
+            'if [ "${MYSQL_SSL:-ON}" != "OFF" ] && [ -s "$MYSQL_CA_PATH" ]; then',
+            '  printf "[client]\\nssl-ca=%s\\n" "$MYSQL_CA_PATH" > /etc/my.cnf.d/rds-ssl.cnf',
+            "else",
+            '  printf "[client]\\nssl-verify-server-cert=OFF\\n" > /etc/my.cnf.d/rds-ssl.cnf',
+            "fi",
+            'if [ -s "$MYSQL_CA_PATH" ] && [ -f /swarm-pieces/ssl/certs/ca-certificates.crt ]; then',
+            '  cat "$MYSQL_CA_PATH" >> /swarm-pieces/ssl/certs/ca-certificates.crt || true',
+            "fi",
             "if command -v update-ca-certificates >/dev/null 2>&1; then",
             '  RDS_CA_DST="/usr/local/share/ca-certificates/rds-global-bundle.crt"',
             '  (cp "$MYSQL_CA_PATH" "$RDS_CA_DST" 2>/dev/null || cp "$OPENEMR_CA_PATH" "$RDS_CA_DST" 2>/dev/null || true)',

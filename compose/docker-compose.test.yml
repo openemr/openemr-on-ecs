@@ -1,7 +1,7 @@
 services:
   # Simulate the ECS container startup for testing
   openemr-test:
-    image: openemr/openemr:8.5.0@sha256:d25ca204e79d4db3f6c7d14af162300ef049432f632d11db3b54a31de131444b
+    image: openemr/openemr:8.5.0@sha256:bec74daf24867cf0accb48e2a7243283256396dd856214e0b9cac482484945b2
     platform: linux/arm64
     container_name: openemr-container-test
     # Exact copy of startup script from compute.py - matches production ECS deployment
@@ -127,6 +127,15 @@ services:
           log "Removing stale /tmp/php-file-cache from prior attempt"
           rm -rf "/tmp/php-file-cache" 2>/dev/null || true
         fi
+        mkdir -p /etc/my.cnf.d /usr/local/share/ca-certificates || true
+        if [ "$${MYSQL_SSL:-OFF}" != "OFF" ] && [ -s "$$MYSQL_CA_PATH" ]; then
+          printf "[client]\nssl-ca=%s\n" "$$MYSQL_CA_PATH" > /etc/my.cnf.d/rds-ssl.cnf
+        else
+          printf "[client]\nssl-verify-server-cert=OFF\n" > /etc/my.cnf.d/rds-ssl.cnf
+        fi
+        if [ -s "$$MYSQL_CA_PATH" ] && [ -f /swarm-pieces/ssl/certs/ca-certificates.crt ]; then
+          cat "$$MYSQL_CA_PATH" >> /swarm-pieces/ssl/certs/ca-certificates.crt || true
+        fi
         if [ -f "/root/devtoolsLibrary.source" ]; then
           if grep -q -- "--skip-ssl" /root/devtoolsLibrary.source 2>/dev/null; then
             log "Patching /root/devtoolsLibrary.source: removing --skip-ssl to allow TLS to DB"
@@ -192,7 +201,7 @@ services:
             # Use mysqladmin ping if available, otherwise fall back to nc (netcat)
             if command -v mysqladmin >/dev/null 2>&1; then
               # MariaDB's mysqladmin uses --ssl instead of MySQL's --ssl-mode=REQUIRED
-              if [ -n "$$MYSQL_CA_PATH" ] && [ -f "$$MYSQL_CA_PATH" ]; then
+              if [ "$${MYSQL_SSL:-OFF}" != "OFF" ] && [ -n "$$MYSQL_CA_PATH" ] && [ -f "$$MYSQL_CA_PATH" ]; then
                 if MYSQL_PWD="$$MYSQL_ROOT_PASS" mysqladmin ping \
                   -h "$$MYSQL_HOST" -u "$$MYSQL_ROOT_USER" \
                   --ssl --ssl-ca="$$MYSQL_CA_PATH" --silent 2>/dev/null; then
@@ -201,7 +210,7 @@ services:
               else
                 if MYSQL_PWD="$$MYSQL_ROOT_PASS" mysqladmin ping \
                   -h "$$MYSQL_HOST" -u "$$MYSQL_ROOT_USER" \
-                  --ssl --silent 2>/dev/null; then
+                  --skip-ssl-verify-server-cert --silent 2>/dev/null; then
                   DB_READY=1
                 fi
               fi

@@ -1,32 +1,32 @@
 {
   "platform:lambda-python": {
     "status": "deferred",
-    "reason": "AWS Lambda Python 3.15 is in public preview and is not exposed by aws-cdk-lib 2.275.0",
-    "prerequisite": "AWS Lambda Python 3.15 reaches GA and aws-cdk-lib exposes Runtime.PYTHON_3_15",
-    "review_date": "2026-12-05"
+    "reason": "Repository Python runtime and local live-E2E validation stay aligned on Python 3.14 while Python 3.15 adoption across AWS Lambda, Floci, and aws-cdk-lib 2.278.0 is evaluated",
+    "prerequisite": "Python 3.15 toolchain and Floci/Lambda validation baseline are ready for adoption",
+    "review_date": "2027-01-05"
   },
   "python:python-dateutil": {
     "status": "deferred",
-    "reason": "botocore 1.43.123 requires python-dateutil<3.0.0,>=2.1",
+    "reason": "botocore 1.44.16 requires python-dateutil<3.0.0,>=2.1",
     "prerequisite": "botocore widens its python-dateutil<3.0.0 upper bound",
-    "review_date": "2026-12-05"
+    "review_date": "2027-01-05"
   },
   "toolchain:credential-python": {
     "status": "deferred",
-    "reason": "Repository Python runtime and tooling stay aligned on Python 3.14 until AWS Lambda and aws-cdk-lib support Python 3.15",
-    "prerequisite": "AWS Lambda Python 3.15 reaches GA and aws-cdk-lib supports Python 3.15",
-    "review_date": "2026-12-05"
+    "reason": "Repository Python runtime and tooling stay aligned on Python 3.14 until Lambda and local validation move to Python 3.15",
+    "prerequisite": "Python 3.15 toolchain and Lambda runtime baseline are adopted repository-wide",
+    "review_date": "2027-01-05"
   },
   "toolchain:node": {
     "status": "deferred",
-    "reason": "jsii 1.142.0 bundled with aws-cdk-lib 2.275.0 only supports Node.js 22 and 24 LTS and warns that Node.js 26 is untested",
-    "prerequisite": "jsii and aws-cdk-lib add tested Node.js 26 LTS support",
-    "review_date": "2026-12-05"
+    "reason": "Repository Node.js toolchain and guarded live-E2E runner stay pinned to Node.js 24 LTS with aws-cdk-lib 2.278.0",
+    "prerequisite": "Node.js 26 LTS is validated across CDK synthesis, cdk-dia, and live-E2E runner guards",
+    "review_date": "2027-01-05"
   },
   "toolchain:python": {
     "status": "deferred",
-    "reason": "Repository Python runtime and tooling stay aligned on Python 3.14 until AWS Lambda and aws-cdk-lib support Python 3.15",
-    "prerequisite": "AWS Lambda Python 3.15 reaches GA and aws-cdk-lib supports Python 3.15",
-    "review_date": "2026-12-05"
+    "reason": "Repository Python runtime and tooling stay aligned on Python 3.14 until Lambda and local validation move to Python 3.15",
+    "prerequisite": "Python 3.15 toolchain and Lambda runtime baseline are adopted repository-wide",
+    "review_date": "2027-01-05"
   }
 }
