@@ -126,6 +126,15 @@ services:
           log "Removing stale /tmp/php-file-cache from prior attempt"
           rm -rf "/tmp/php-file-cache" 2>/dev/null || true
         fi
+        mkdir -p /etc/my.cnf.d /usr/local/share/ca-certificates || true
+        if [ "$${MYSQL_SSL:-ON}" != "OFF" ] && [ -s "$$MYSQL_CA_PATH" ]; then
+          printf "[client]\nssl-ca=%s\n" "$$MYSQL_CA_PATH" > /etc/my.cnf.d/rds-ssl.cnf
+        else
+          printf "[client]\nssl-verify-server-cert=OFF\n" > /etc/my.cnf.d/rds-ssl.cnf
+        fi
+        if [ -s "$$MYSQL_CA_PATH" ] && [ -f /swarm-pieces/ssl/certs/ca-certificates.crt ]; then
+          cat "$$MYSQL_CA_PATH" >> /swarm-pieces/ssl/certs/ca-certificates.crt || true
+        fi
         if [ -f "/root/devtoolsLibrary.source" ]; then
           if grep -q -- "--skip-ssl" /root/devtoolsLibrary.source 2>/dev/null; then
             log "Patching /root/devtoolsLibrary.source: removing --skip-ssl to allow TLS to DB"
