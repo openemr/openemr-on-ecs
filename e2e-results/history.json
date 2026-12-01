@@ -1061,6 +1061,537 @@
       "started_at": "2026-11-02T12:36:39Z",
       "status": "passed",
       "test_runner_version": "1.0.0"
+    },
+    {
+      "account_hash": "sha256:62d95428b7b2",
+      "aurora_version": "8.0.mysql_aurora.3.12.0",
+      "bootstrap_state": "ready-v30",
+      "branch": "main",
+      "cdk_assets_version": "4.8.1",
+      "cdk_cli_version": "2.1149.0 (build c3b0413)",
+      "cdk_library_version": "2.278.0",
+      "checks": [
+        {
+          "detail": "preflight check completed",
+          "name": "local-git",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "local-aws-cli",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "local-node",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "local-docker",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "local-cdk",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "local-cdk-assets",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "aws-identity",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "dedicated-public-hosted-zone",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "dedicated-zone-records",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "cdk-bootstrap",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "cloudformation-read",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "ec2-read",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "ecs-read",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "rds-read",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "efs-read",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "kms-read",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "backup-read",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "wafv2-read",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "availability-zones",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "cdk-bootstrap-role-assumption",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "deployment-write-permissions",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "local-cleanup-permissions",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "quota-vpc-count",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "quota-elastic-ip-count",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "quota-fargate-vcpu",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "quota-rds-clusters",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "stack-name-available",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "cdk-synthesis",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "synthesized-safety-policy",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "synthesized-resource-plan",
+          "status": "pass"
+        },
+        {
+          "detail": "preflight check completed",
+          "name": "cdk-diff",
+          "status": "pass"
+        },
+        {
+          "detail": "CREATE_COMPLETE",
+          "name": "cloudformation-stack",
+          "status": "pass"
+        },
+        {
+          "detail": "132 stack resources healthy",
+          "name": "expected-resources",
+          "status": "pass"
+        },
+        {
+          "detail": "HTTPS returned an OpenEMR response",
+          "name": "application-https",
+          "status": "pass"
+        },
+        {
+          "detail": "service stable at desired count",
+          "name": "ecs-service",
+          "status": "pass"
+        },
+        {
+          "detail": "1 running healthy tasks with no crash-loop events",
+          "name": "ecs-task-health",
+          "status": "pass"
+        },
+        {
+          "detail": "1 healthy targets",
+          "name": "load-balancer-targets",
+          "status": "pass"
+        },
+        {
+          "detail": "sites and SSL file systems available",
+          "name": "efs-file-systems",
+          "status": "pass"
+        },
+        {
+          "detail": "cluster available",
+          "name": "aurora-cluster",
+          "status": "pass"
+        },
+        {
+          "detail": "cache available",
+          "name": "elasticache-serverless",
+          "status": "pass"
+        },
+        {
+          "detail": "web ACL associated",
+          "name": "waf-association",
+          "status": "pass"
+        },
+        {
+          "detail": "profile has no CloudWatch alarm resources",
+          "name": "monitoring-resources",
+          "status": "pass"
+        },
+        {
+          "detail": "no known fatal startup patterns in bounded log scan",
+          "name": "startup-logs",
+          "status": "pass"
+        },
+        {
+          "detail": "login page responded",
+          "name": "application-smoke",
+          "status": "pass"
+        }
+      ],
+      "cleanup_status": "stack-deleted-with-expected-residuals",
+      "configuration_fingerprint": "sha256:2f6415a1b70bb8b4",
+      "failure_phase": null,
+      "finished_at": "2026-12-01T18:41:41Z",
+      "git_commit": "9f505bef5bf8f8fa6aa1124782caab40902ac68b",
+      "metadata": {
+        "timing_schema": "openemr-live-e2e-v1"
+      },
+      "node_version": "v24.19.0",
+      "notes": [],
+      "openemr_version": "8.5.0",
+      "phases": [
+        {
+          "duration_seconds": 1.913,
+          "finished_at": null,
+          "name": "tool-validation",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 4.116,
+          "finished_at": null,
+          "name": "cdk-synthesis",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 1.496,
+          "finished_at": null,
+          "name": "cdk-diff",
+          "source": "local-monotonic-clock-no-change-set",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 11.841,
+          "finished_at": null,
+          "name": "preflight",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 14.075,
+          "finished_at": null,
+          "name": "asset-build",
+          "source": "docker-proxy-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 20.335,
+          "finished_at": null,
+          "name": "asset-publication",
+          "source": "cdk-asset-pipeline-minus-docker-build",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 34.41,
+          "finished_at": null,
+          "name": "asset-pipeline",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 1544.681,
+          "finished_at": null,
+          "name": "cdk-deploy",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 1579.112,
+          "finished_at": null,
+          "name": "deployment-with-assets",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 1528.519,
+          "finished_at": "2026-12-01T18:02:32.162000Z",
+          "name": "cloudformation-deployment",
+          "source": "cloudformation-events-api",
+          "started_at": "2026-12-01T17:37:03.643000Z"
+        },
+        {
+          "duration_seconds": 1061.631,
+          "finished_at": "2026-12-01T17:55:14.021000Z",
+          "name": "aurora-provisioning",
+          "source": "cloudformation-events-api",
+          "started_at": "2026-12-01T17:37:32.390000Z"
+        },
+        {
+          "duration_seconds": 123.587,
+          "finished_at": "2026-12-01T17:39:30.680000Z",
+          "name": "elasticache-provisioning",
+          "source": "cloudformation-events-api",
+          "started_at": "2026-12-01T17:37:27.093000Z"
+        },
+        {
+          "duration_seconds": 5.152,
+          "finished_at": "2026-12-01T17:37:12.621000Z",
+          "name": "efs-provisioning",
+          "source": "cloudformation-events-api",
+          "started_at": "2026-12-01T17:37:07.469000Z"
+        },
+        {
+          "duration_seconds": 263.152,
+          "finished_at": "2026-12-01T18:02:12.477000Z",
+          "name": "ecs-service-creation",
+          "source": "cloudformation-events-api",
+          "started_at": "2026-12-01T17:57:49.325000Z"
+        },
+        {
+          "duration_seconds": 1.104,
+          "finished_at": null,
+          "name": "post-deploy-https-wait",
+          "source": "local-monotonic-clock-with-https-probes",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 0.8,
+          "finished_at": null,
+          "name": "http-readiness",
+          "source": "http-client-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 1544.498,
+          "finished_at": "2026-12-01T18:02:35.864850Z",
+          "name": "application-https-ready",
+          "source": "cloudformation-stack-creation-and-local-https-probe",
+          "started_at": "2026-12-01T17:36:51.367000Z"
+        },
+        {
+          "duration_seconds": 0.529,
+          "finished_at": null,
+          "name": "ecs-steady-state-validation",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 0.189,
+          "finished_at": null,
+          "name": "alb-target-health-validation",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 0.338,
+          "finished_at": null,
+          "name": "efs-availability-validation",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 0.315,
+          "finished_at": null,
+          "name": "aurora-availability-validation",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 0.285,
+          "finished_at": null,
+          "name": "elasticache-availability-validation",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 0.196,
+          "finished_at": null,
+          "name": "waf-association",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 0.923,
+          "finished_at": null,
+          "name": "startup-log-validation",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 0.36,
+          "finished_at": null,
+          "name": "application-smoke-test",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 4.598,
+          "finished_at": null,
+          "name": "deployment-validation",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 0.485,
+          "finished_at": null,
+          "name": "cleanup-request",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 1420.73,
+          "finished_at": "2026-12-01T18:26:20.525000Z",
+          "name": "cloudformation-deletion",
+          "source": "cloudformation-events-api",
+          "started_at": "2026-12-01T18:02:39.795000Z"
+        },
+        {
+          "duration_seconds": 905.883,
+          "finished_at": null,
+          "name": "tagged-resource-cleanup",
+          "source": "passes=43",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 2.468,
+          "finished_at": null,
+          "name": "residual-resource-verification",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 2342.562,
+          "finished_at": null,
+          "name": "cleanup",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        },
+        {
+          "duration_seconds": 3926.982,
+          "finished_at": null,
+          "name": "total",
+          "source": "local-monotonic-clock",
+          "started_at": null
+        }
+      ],
+      "profile": "default",
+      "python_version": "3.14.6",
+      "region": "us-east-1",
+      "repository": "Jmevorach/openemr-on-ecs",
+      "residuals": [
+        {
+          "disposition": "shared-content-addressed-asset",
+          "identifier_hash": "sha256:5dc5f2b00d5e",
+          "resource_type": "cdk-bootstrap-ecr-asset"
+        },
+        {
+          "disposition": "shared-content-addressed-asset",
+          "identifier_hash": "sha256:283772917e07",
+          "resource_type": "cdk-bootstrap-s3-asset"
+        },
+        {
+          "disposition": "shared-content-addressed-asset",
+          "identifier_hash": "sha256:351375587b49",
+          "resource_type": "cdk-bootstrap-s3-asset"
+        },
+        {
+          "disposition": "shared-content-addressed-asset",
+          "identifier_hash": "sha256:5d8cb5e3ceb9",
+          "resource_type": "cdk-bootstrap-s3-asset"
+        },
+        {
+          "disposition": "shared-content-addressed-asset",
+          "identifier_hash": "sha256:f920e0377cfb",
+          "resource_type": "cdk-bootstrap-s3-asset"
+        },
+        {
+          "disposition": "scheduled-deletion-expected",
+          "identifier_hash": "sha256:445aa027cfc0",
+          "resource_type": "ecs"
+        },
+        {
+          "disposition": "scheduled-deletion-expected",
+          "identifier_hash": "sha256:d7bacb21a2f0",
+          "resource_type": "ecs"
+        },
+        {
+          "disposition": "scheduled-deletion-expected",
+          "identifier_hash": "sha256:dd74fb271e14",
+          "resource_type": "ecs"
+        },
+        {
+          "disposition": "scheduled-deletion-expected",
+          "identifier_hash": "sha256:abe883ae2d97",
+          "resource_type": "kms"
+        },
+        {
+          "disposition": "scheduled-deletion-expected",
+          "identifier_hash": "sha256:e06d4ef6cc1d",
+          "resource_type": "kms"
+        }
+      ],
+      "run_id": "e2e-20261201t173600z-bcf3e46e",
+      "safe_stack_id": "sha256:64632afdf6b9",
+      "schema_version": 1,
+      "stack_status": "CREATE_COMPLETE",
+      "started_at": "2026-12-01T17:36:14Z",
+      "status": "passed",
+      "test_runner_version": "1.0.0"
     }
   ],
   "schema_version": 1
