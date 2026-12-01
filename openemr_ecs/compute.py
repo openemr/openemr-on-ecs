@@ -454,7 +454,7 @@ class ComputeComponents:
             # Ensure the RDS CA bundle is in the system trust store and MariaDB 11.4+ client config
             # (MariaDB 11.4+ enables --ssl-verify-server-cert by default for non-loopback hosts,
             # and openemr.sh overwrites /etc/ssl from /swarm-pieces/ssl during manage_certificates).
-            'mkdir -p /etc/my.cnf.d /usr/local/share/ca-certificates || true',
+            "mkdir -p /etc/my.cnf.d /usr/local/share/ca-certificates || true",
             'if [ "${MYSQL_SSL:-ON}" != "OFF" ] && [ -s "$MYSQL_CA_PATH" ]; then',
             '  printf "[client]\\nssl-ca=%s\\n" "$MYSQL_CA_PATH" > /etc/my.cnf.d/rds-ssl.cnf',
             "else",
