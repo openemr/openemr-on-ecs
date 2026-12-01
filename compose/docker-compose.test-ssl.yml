@@ -1,7 +1,7 @@
 services:
   # Simulate the ECS container startup for testing WITH SSL (like production RDS)
   openemr-test-ssl:
-    image: openemr/openemr:8.5.0@sha256:d25ca204e79d4db3f6c7d14af162300ef049432f632d11db3b54a31de131444b
+    image: openemr/openemr:8.5.0@sha256:bec74daf24867cf0accb48e2a7243283256396dd856214e0b9cac482484945b2
     platform: linux/arm64
     container_name: openemr-container-test-ssl
     # Exact copy of startup script from compute.py - matches production ECS deployment

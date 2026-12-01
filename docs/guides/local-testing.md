@@ -24,7 +24,7 @@ OpenEMR version.
 ## What this tests
 
 The Compose files run the official OpenEMR image, pinned to the same tag and reviewed ARM64 digest
-as the stack (`openemr/openemr:8.5.0@sha256:d25ca204e79d4db3f6c7d14af162300ef049432f632d11db3b54a31de131444b`),
+as the stack (`openemr/openemr:8.5.0@sha256:bec74daf24867cf0accb48e2a7243283256396dd856214e0b9cac482484945b2`),
 with the same startup command the stack uses on ECS. That startup command:
 
 1. **Makes sure the site structure exists.** If `sites/default` is missing (as on a brand-new EFS
