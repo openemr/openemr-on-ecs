@@ -240,3 +240,17 @@ class TestContainerEnvironment:
 
         # At minimum, verify task definitions exist
         assert len(task_defs) > 0
+
+    def test_startup_script_configures_mariadb_rds_tls_ca_and_preserves_bundle(self):
+        """Ensure MariaDB 11.4+ client gets /etc/my.cnf.d/rds-ssl.cnf and CA survives openemr.sh rsync."""
+        from pathlib import Path
+
+        repo_root = Path(__file__).resolve().parents[2]
+        compute_source = (repo_root / "openemr_ecs" / "compute.py").read_text(encoding="utf-8")
+        compose_ssl_source = (repo_root / "compose" / "docker-compose.test-ssl.yml").read_text(encoding="utf-8")
+
+        for content in (compute_source, compose_ssl_source):
+            assert "/etc/my.cnf.d/rds-ssl.cnf" in content
+            assert "ssl-ca=%s" in content
+            assert "/swarm-pieces/ssl/certs/ca-certificates.crt" in content
+            assert "mkdir -p /etc/my.cnf.d /usr/local/share/ca-certificates" in content

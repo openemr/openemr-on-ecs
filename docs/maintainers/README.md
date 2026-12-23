@@ -47,7 +47,7 @@ local validation commands on this page do not deploy infrastructure.
 
 ```bash
 python3.14 -m venv .venv
-.venv/bin/python -m pip install "pip==26.2.2"
+.venv/bin/python -m pip install "pip==26.3"
 .venv/bin/pip install -r requirements.txt -r requirements-dev.txt
 npm ci
 ```

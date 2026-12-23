@@ -1,9 +1,9 @@
-aws-cdk-lib==2.275.0
+aws-cdk-lib==2.278.0
 constructs==10.8.1
-cdk-nag==3.0.2
+cdk-nag==3.1.0
 requests==2.34.2
-boto3==1.43.123
-packaging==26.3
+boto3==1.44.16
+packaging==26.4
 
 # Credential rotation tool (tools/credential-rotation)
-pymysql==1.2.3
+pymysql==1.2.4

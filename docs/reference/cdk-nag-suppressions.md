@@ -88,7 +88,7 @@ with a reason before deployment.
 | `HIPAA.Security-IAMNoInlinePolicy` | Most CDK-generated roles and policies |
 | `AwsSolutions-IAM4` | Lambda basic execution, AWS Backup, SageMaker, Glue, RDS export |
 | `HIPAA.Security-LambdaConcurrency`, `HIPAA.Security-LambdaDLQ`, `HIPAA.Security-LambdaInsideVPC` | Every Lambda function |
-| `AwsSolutions-L1` | Stack cleanup Lambda |
+| `AwsSolutions-L1` | Every Lambda function (Python 3.14 runtime aligned with repository toolchain and Floci emulator; see `tools/version_audit/deferrals.json`) |
 | `HIPAA.Security-IAMUserNoPolicies`, `HIPAA.Security-IAMUserGroupMembership` | SES SMTP IAM user |
 | `AwsSolutions-ECS2` | OpenEMR, credential rotation, and import task definitions |
 | `HIPAA.Security-S3BucketReplicationEnabled` | Log, export, email, ECS Exec, and import staging buckets |
@@ -225,9 +225,11 @@ a security benefit for API-only operations.
 
 ### Lambda runtime (AwsSolutions-L1)
 
-The stack cleanup Lambda is acknowledged for `AwsSolutions-L1` (latest
-runtime). It uses Python 3.14, the latest runtime available when it was
-written; `LAMBDA_PYTHON_RUNTIME` in
+All stack Lambda functions are acknowledged for `AwsSolutions-L1` (latest
+runtime). They use Python 3.14 to stay aligned with the repository Python
+toolchain and Floci emulator while Python 3.15 adoption is deferred in
+[`tools/version_audit/deferrals.json`](../../tools/version_audit/deferrals.json);
+`LAMBDA_PYTHON_RUNTIME` in
 [`constants.py`](../../openemr_ecs/constants.py) is reviewed by the monthly
 version audit.
 

@@ -57,6 +57,17 @@ def suppress_lambda_common_findings(lambda_function, vpc_required=False, reason_
     """
     suppressions = []
 
+    # Lambda runtime version (Python 3.14 stays aligned with repo toolchain & Floci emulator; see deferrals.json)
+    suppressions.append(
+        {
+            "id": "AwsSolutions-L1",
+            "reason": (
+                "Lambda runtime stays aligned on Python 3.14 with the repository Python toolchain "
+                "and Floci emulator while Python 3.15 adoption is deferred (see tools/version_audit/deferrals.json)."
+            ),
+        }
+    )
+
     # Lambda concurrency limits
     suppressions.append(
         {
