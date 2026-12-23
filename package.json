@@ -3,7 +3,7 @@
   "private": true,
   "devDependencies": {
     "aws-cdk": "2.1149.0",
-    "aws-cdk-lib": "2.278.0",
+    "aws-cdk-lib": "2.279.0",
     "cdk-assets": "4.8.1",
     "cdk-dia": "0.12.4"
   },
